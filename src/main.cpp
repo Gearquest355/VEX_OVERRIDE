@@ -34,7 +34,7 @@ lemlib::Drivetrain drivetrain(
 // IMU
 pros::Imu imu(17);
 // rotation sensor vertical 
-pros::Rotation rotation_sensor(3); //come back here if change 1 -> -1
+pros::Rotation rotation_sensor(12); //come back here if change 1 -> -1
 
 //change the port of the rotation sensor ! !! 
 
@@ -189,30 +189,14 @@ void opcontrol() {
 
 
 void redSideAuto() {
-/*
-    //EXAMPLE CODE WITHOUT ODOM OR PID
-    // Drive backward at 40% power for 1 second
-    left_motor_group.move(-40);
-    right_motor_group.move(-40);
-    pros::delay(1000);
-
-    // Stop the drivetrain
-    left_motor_group.move(0);
-    right_motor_group.move(0);
-
-    pros::delay(250);
-    */
-}
-// autonomous
-void autonomous() {
-    move.tare_position();
+   move.tare_position();
     //redSideAuto();
     //runnning the intake slowly to keep the pin 
     spin.move(-5);
 
     chassis.setPose(0, 0, -47);
     //change toggle 
-    chassis.moveToPoint(0, 6, 1000, {.minSpeed = 127}); 
+    chassis.moveToPoint(0, 7, 1000, {.minSpeed = 127}); 
     //change toggle
     chassis.waitUntilDone();
     chassis.moveToPoint(0, -2, 1000,{.forwards = false});
@@ -221,10 +205,22 @@ void autonomous() {
     chassis.moveToPoint(0, 6, 1000,{.minSpeed = 127}); 
     //change toggle
     chassis.waitUntilDone();
+    chassis.moveToPoint(0, -2, 1000,{.forwards = false}); 
+    //change toggle
+    chassis.waitUntilDone();
+    chassis.moveToPoint(0, 6, 1000,{.minSpeed = 127}); 
+    //change toggle
+    chassis.waitUntilDone();
+    chassis.moveToPoint(0, -2, 1000,{.forwards = false});
+    chassis.waitUntilDone();
+    chassis.moveToPoint(0, 6, 1000,{.minSpeed = 127}); 
+    //change toggle
+    chassis.waitUntilDone();
     chassis.moveToPoint(0, -2, 1000,{.forwards = false});
     chassis.waitUntilDone();
 
-    move.move_absolute(1100, 200); 
+
+    move.move_absolute(1080, 200); 
     //this is to move the intake arm 
 
     
@@ -247,7 +243,7 @@ void autonomous() {
     //lift intake arm
     move.move_absolute(1700, 200); 
 
-    chassis.moveToPoint(17.5, -25, 1500, {.forwards = false, .maxSpeed = 60} );
+    chassis.moveToPoint(17.5, -28.1, 1500, {.forwards = false, .maxSpeed = 60} );
     //move towards the pin exact position
 
     //move the intake down, also spin the intake 
@@ -257,9 +253,42 @@ void autonomous() {
    spin.move(100);
    pros::delay(400);
    spin.move(0);
-  
-    
 }
+
+
+void skillsAuton(){
+
+    //chassis.setPose(0, 0, -47);
+    //change toggle 
+    //chassis.moveToPoint(0, 7, 1000, {.minSpeed = 120}); 
+    //change toggle
+    //chassis.waitUntilDone();
+    //chassis.moveToPoint(0, -2, 1000,{.forwards = false});
+    //change toggle
+    //chassis.waitUntilDone();
+    //chassis.moveToPoint(0, 6, 1000,{.minSpeed = 120}); 
+    //change toggle
+    //chassis.waitUntilDone();
+    //chassis.moveToPoint(0, -2, 1000,{.forwards = false}); 
+    //change toggle
+    //chassis.waitUntilDone();
+    //chassis.moveToPoint(0, 6, 1000,{.minSpeed = 120}); 
+    //change toggle
+    //chassis.waitUntilDone();
+    //chassis.moveToPoint(0, -2, 1000,{.forwards = false});
+    //chassis.waitUntilDone();
+
+    chassis.moveToPoint(0, -70, 1500, {.forwards = false});
+    chassis.waitUntilDone();
+
+}
+// autonomous
+void autonomous() {
+ //redSideAuto();
+ skillsAuton();
+ 
+}
+
 
 
 
